@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://d3pac00xhgegs"]
+
+[ext_resource type="StyleBox" uid="uid://t0n8yj0takmp" path="res://style/sbf_tile.tres" id="1_2xtik"]
+[ext_resource type="Script" uid="uid://osjmie2abumk" path="res://tiles/sensor_p/tile.gd" id="2_bd0uc"]
+[ext_resource type="FontFile" uid="uid://bsa7lbfbxhwge" path="res://tiles/sensor_p/SpaceMono-Bold.ttf" id="3_cui1n"]
+[ext_resource type="Texture2D" uid="uid://ck1neuwpwgwnm" path="res://tiles/sensor_p/wifi.png" id="4_ylidv"]
+[ext_resource type="Script" uid="uid://cckwr06504sfp" path="res://core/state_icon.gd" id="5_pnfbm"]
+[ext_resource type="Texture2D" uid="uid://jmm7hhd88lqq" path="res://tiles/sensor_p/heart(2).png" id="6_elrt5"]
+[ext_resource type="FontFile" uid="uid://cquxe3tvpo2h5" path="res://tiles/sensor_p/SpaceMono-Regular.ttf" id="7_3yj1h"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lbf3d"]
+content_margin_bottom = 1.0
+
+[node name="TileSensorDemo" type="Panel" unique_id=304170558]
+custom_minimum_size = Vector2(336, 336)
+custom_maximum_size = Vector2(336, 336)
+offset_right = 360.0
+offset_bottom = 240.0
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("1_2xtik")
+script = ExtResource("2_bd0uc")
+metadata/_custom_type_script = "uid://csgbx3264kcel"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=862181495]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 11.0
+offset_right = 320.0
+offset_bottom = 59.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=1467322133]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_cui1n")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxEmpty_lbf3d")
+text = "SENSOR P"
+vertical_alignment = 1
+visible_characters_behavior = 1
+
+[node name="ConnectedIcon" type="TextureRect" parent="HBoxContainer" unique_id=31549510]
+unique_name_in_owner = true
+modulate = Color(0.23921569, 0.6, 0.28627452, 1)
+custom_maximum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("4_ylidv")
+script = ExtResource("5_pnfbm")
+state = false
+_color_on = Color(0.23921569, 0.6, 0.28627452, 1)
+_color_off = Color(0.14, 0.14, 0.14, 1)
+metadata/_custom_type_script = "uid://cckwr06504sfp"
+
+[node name="HeartbeatIcon" type="TextureRect" parent="HBoxContainer" unique_id=224637191]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("6_elrt5")
+script = ExtResource("5_pnfbm")
+state = false
+_color_on = Color(0.6, 0.23921569, 0.23921569, 1)
+_color_off = Color(0.14, 0.14, 0.14, 1)
+metadata/_custom_type_script = "uid://cckwr06504sfp"
+
+[node name="IDLabel" type="Label" parent="." unique_id=614588024]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 51.0
+offset_right = 320.0
+offset_bottom = 83.0
+theme_override_fonts/font = ExtResource("7_3yj1h")
+theme_override_font_sizes/font_size = 20
+text = "node_id: ∅"
+
+[node name="ResetButton" type="Button" parent="." unique_id=1466466444]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 48.0
+offset_top = 266.0
+offset_right = 288.0
+offset_bottom = 320.0
+text = "APPUYER
+pour reset le compteur"
+
+[node name="CounterLabel" type="Label" parent="." unique_id=4490074]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 24.0
+offset_top = 96.0
+offset_right = 320.0
+offset_bottom = 128.0
+
+[node name="TemperatureLabel" type="Label" parent="." unique_id=693462726]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 160.0
+offset_right = 320.0
+offset_bottom = 192.0
+
+[node name="HumidityLabel" type="Label" parent="." unique_id=668400284]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 128.0
+offset_right = 320.0
+offset_bottom = 160.0
+
+[node name="LedLabel" type="Label" parent="." unique_id=1408572687]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 184.0
+offset_top = 64.0
+offset_right = 282.0
+offset_bottom = 87.0
+text = "LED : éteinte"
+
+[node name="ColorPreview" type="ColorRect" parent="." unique_id=1234687092]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 184.0
+offset_top = 24.0
+offset_right = 224.0
+offset_bottom = 64.0
+
+[node name="PowerButton" type="Button" parent="." unique_id=1259111143]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 176.0
+offset_top = 200.0
+offset_right = 325.0
+offset_bottom = 256.0
+text = "Allumer / Eteindre 
+la LED"
+
+[node name="RandomColorButton" type="Button" parent="." unique_id=971082945]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 24.0
+offset_top = 200.0
+offset_right = 166.0
+offset_bottom = 256.0
+text = "Couleur aléatoire"
